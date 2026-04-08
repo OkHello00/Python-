@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Python Тест</title>
+<style>
+body { font-family: Arial; text-align: center; }
+#quiz { max-width: 600px; margin: auto; }
+button { padding: 10px; margin: 5px; }
+.hidden { display: none; }
+</style>
+</head>
+<body><h1>Тест по Python</h1>
+<div id="quiz"></div>
+<div id="result" class="hidden"></div><script>
+const questions = [
+{q:"Что делает print()?", a:["Выводит текст","Удаляет текст","Сохраняет","Считает"], c:0},
+{q:"Тип данных для текста?", a:["int","str","float","bool"], c:1},
+{q:"2 + 2 = ?", a:["3","4","5","6"], c:1},
+{q:"Как создать список?", a:["{}","[]","()","<>"], c:1},
+{q:"True это?", a:["Строка","Число","Булево","Список"], c:2},
+{q:"Как комментарий?", a:["//","#","--","!!"], c:1},
+{q:"len() делает?", a:["Длина","Удаляет","Добавляет","Печатает"], c:0},
+{q:"int это?", a:["Строка","Число","Список","Функция"], c:1},
+{q:"Как ввод данных?", a:["print","input","scan","read"], c:1},
+{q:"== это?", a:["Присваивание","Сравнение","Сложение","Деление"], c:1},
+{q:"for используется для?", a:["Цикла","Условия","Функции","Ошибки"], c:0},
+{q:"if это?", a:["Цикл","Условие","Функция","Класс"], c:1},
+{q:"float это?", a:["Целое","Дробное","Строка","Булево"], c:1},
+{q:"list может хранить?", a:["1 тип","Разные типы","Только числа","Только текст"], c:1},
+{q:"dict это?", a:["Список","Словарь","Строка","Число"], c:1},
+{q:"{} это?", a:["Список","Словарь","Кортеж","Строка"], c:1},
+{q:"() это?", a:["Кортеж","Список","Словарь","Массив"], c:0},
+{q:"break делает?", a:["Продолжает","Останавливает цикл","Добавляет","Удаляет"], c:1},
+{q:"continue делает?", a:["Останавливает","Пропускает","Удаляет","Выводит"], c:1},
+{q:"def это?", a:["Переменная","Функция","Цикл","Класс"], c:1}
+];
+
+let current = 0;
+let score = 0;
+let errors = [];
+let timer;
+let timeLeft = 20;
+
+function showQuestion(){
+clearInterval(timer);
+timeLeft = 20;
+const q = questions[current];
+let html = `<h2>Вопрос ${current+1}/20</h2>`;
+html += `<p>${q.q}</p>`;
+html += `<p>Осталось: <span id='time'>20</span> сек</p>`;
+q.a.forEach((ans,i)=>{
+html += `<button onclick='answer(${i})'>${ans}</button>`;
+});
+document.getElementById("quiz").innerHTML = html;
+startTimer();
+}
+
+function startTimer(){
+timer = setInterval(()=>{
+timeLeft--;
+document.getElementById("time").innerText = timeLeft;
+if(timeLeft<=0){
+errors.push(current+1);
+next();
+}
+},1000);
+}
+
+function answer(i){
+if(i===questions[current].c){
+score++;
+}else{
+errors.push(current+1);
+}
+next();
+}
+
+function next(){
+clearInterval(timer);
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+showResult();
+}
+}
+
+function showResult(){
+document.getElementById("quiz").classList.add("hidden");
+let res = `<h2>Результат</h2>`;
+res += `<p>Правильных: ${score}/20</p>`;
+res += `<p>Ошибки в вопросах: ${errors.join(", ") || "Нет"}</p>`;
+document.getElementById("result").innerHTML = res;
+document.getElementById("result").classList.remove("hidden");
+}
+
+showQuestion();
+</script></body>
+</html>
